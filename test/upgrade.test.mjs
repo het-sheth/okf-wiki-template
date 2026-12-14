@@ -8,7 +8,7 @@ test('the engine manifest excludes every user-owned path', () => {
   for (const p of ['wiki', 'raw', 'topics.json', 'README.md', 'AGENTS.md', 'package.json']) {
     assert.ok(!ENGINE_PATHS.includes(p), `${p} must not be engine-owned`);
   }
-  for (const p of ['lib', 'build.mjs', 'scripts', 'test', '.github']) {
+  for (const p of ['lib', 'build.mjs', 'scripts', 'test', '.github', 'ingest']) {
     assert.ok(ENGINE_PATHS.includes(p), `${p} must be engine-owned`);
   }
 });
