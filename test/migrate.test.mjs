@@ -246,3 +246,10 @@ test('trailing page or section qualifiers survive the citation rewrite', () => {
   assert.match(sources[0].title, /p\. 12/);
   assert.match(sources[1].title, /section 3/);
 });
+
+test('rerunning with --generated-by promotes a legacy_timestamp from a default pass', () => {
+  const first = migrateFrontmatter({ type: 'concept', timestamp: '2026-01-01T00:00:00Z' }, {});
+  const second = migrateFrontmatter(first.data, { generatedBy: 'human:test' });
+  assert.deepEqual(second.data.generated, { by: 'human:test', at: '2026-01-01T00:00:00Z' });
+  assert.equal(second.data.legacy_timestamp, undefined);
+});
