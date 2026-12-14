@@ -238,3 +238,11 @@ test('migrate notes include the line number for unmapped statuses', () => {
   assert.match(r.stdout, /wiki\/demo\/alpha\.md:3:/);
   rmSync(dir, { recursive: true, force: true });
 });
+
+test('trailing page or section qualifiers survive the citation rewrite', () => {
+  const { sources } = migrateBody(
+    'A claim.\n\n# Citations\n\n- Handbook https://example.com/h, p. 12\n- `raw/t/f.md` section 3\n', new Set());
+  assert.equal(sources[0].resource, 'https://example.com/h');
+  assert.match(sources[0].title, /p\. 12/);
+  assert.match(sources[1].title, /section 3/);
+});
